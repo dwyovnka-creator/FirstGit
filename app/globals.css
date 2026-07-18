@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-md: calc(var(--radius) * .8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0a0a09;
+  --foreground: #f3efe5;
+  --card: #151512;
+  --card-foreground: #f3efe5;
+  --popover: #151512;
+  --popover-foreground: #f3efe5;
+  --primary: #c8a951;
+  --primary-foreground: #0a0a09;
+  --secondary: #22211d;
+  --secondary-foreground: #f3efe5;
+  --muted: #22211d;
+  --muted-foreground: #a6a298;
+  --accent: #c8a951;
+  --accent-foreground: #0a0a09;
+  --destructive: #b54a3d;
+  --border: #34322c;
+  --input: #34322c;
+  --ring: #c8a951;
+  --radius: 0rem;
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply scroll-smooth bg-background; }
+  body { @apply bg-background font-sans text-foreground; }
+  button, a, summary { @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
